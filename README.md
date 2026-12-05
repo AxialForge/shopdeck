@@ -1,25 +1,17 @@
 # ShopDeck
 
-**A desktop home for the interactive HTML files you build with AI agents.**
-Self-contained single-file apps — dashboards, trackers, reports, timelines,
-calculators, guides — that ShopDeck stores, organizes in a nested folder tree,
-version-tracks, and opens at full fidelity. Use it for your own collection at
-home, or point it at a shared drive so a whole team works from one library.
+<img src="docs/assets/icon.png" width="96" align="right" alt="ShopDeck icon">
 
-[![ci](https://github.com/AxialForge/shopdeck/actions/workflows/ci.yml/badge.svg)](https://github.com/AxialForge/shopdeck/actions/workflows/ci.yml)
-[![release](https://github.com/AxialForge/shopdeck/actions/workflows/release.yml/badge.svg)](https://github.com/AxialForge/shopdeck/actions/workflows/release.yml)
-[![latest release](https://img.shields.io/github/v/release/AxialForge/shopdeck?display_name=tag)](https://github.com/AxialForge/shopdeck/releases/latest)
-![platform](https://img.shields.io/badge/platform-Windows-blue)
-[![license](https://img.shields.io/github/license/AxialForge/shopdeck)](LICENSE)
+ShopDeck is **a desktop home for the interactive HTML files you build with AI agents**: self-contained single-file apps (dashboards, trackers, reports, timelines, calculators, guides) that ShopDeck stores, organizes in a nested folder tree, version-tracks, and opens at full fidelity. Use it for your own collection at home, or point it at a shared drive so a whole team works from one library.
+
+**[Website](https://axialforge.github.io/shopdeck/)** · **[Download the latest version](https://github.com/AxialForge/shopdeck/releases/latest)** · [Releases](https://github.com/AxialForge/shopdeck/releases) · [User manual](docs/USER-GUIDE.md)
+
+![The ShopDeck library: a nested folder tree, tag filters, and a card grid of modules with rendered thumbnails and version history.](docs/img/library.png)
 
 ShopDeck is **content-agnostic**: any self-contained HTML file that carries a
 small manifest is a "module" it can hold — no matter what it does or what built
 it. A manufacturing tool-swap timeline appears in the sample data as *one example*
 of a module; ShopDeck itself knows nothing about timelines.
-
-![The ShopDeck library: a nested folder tree, tag filters, and a card grid of modules with rendered thumbnails and version history.](docs/img/library.png)
-
----
 
 ## Contents
 

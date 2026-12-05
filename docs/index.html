@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopDeck: a desktop home for the HTML apps you build with AI</title>
+<meta name="description" content="ShopDeck is a free, open-source Windows app that stores, organizes, version-tracks and opens the self-contained HTML files you build with AI agents, on your own PC or a shared team drive.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=1.5.1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">ShopDeck</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#teams" class="opt">For teams</a>
+      <a href="#install">Install</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/shopdeck">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <img class="appicon" src="assets/icon.png" alt="ShopDeck app icon">
+      <h1>One home for your HTML tools.</h1>
+      <p class="lede">Dashboards, trackers, reports, timelines, calculators. ShopDeck keeps the single-file HTML apps you build with AI agents in one place: organized in folders, searchable, with every version kept, and opened exactly as they were built.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/shopdeck/releases/latest">Download ShopDeck 1.5.1</a>
+        <a class="btn ghost" href="#install">How to install</a>
+      </div>
+      <p class="meta">Free and open source (Apache 2.0) · Windows 10 or 11 · Installer or portable · <a href="releases.html" style="color:#fff">All versions</a></p>
+    </div>
+    <img class="shot" src="img/library.png" alt="The ShopDeck library: a folder tree and tag filters on the left, and a grid of modules with rendered previews and version badges">
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <span class="tag">Features</span>
+    <h2>What ShopDeck does</h2>
+    <p class="lede">AI agents make it easy to build a useful one-file HTML tool. Keeping track of them afterwards is the hard part: they end up scattered across chats, downloads, email and network folders, with no history when they're rebuilt. ShopDeck is where they live.</p>
+
+    <div class="feature">
+      <div class="text">
+        <h3>Your folders are the library</h3>
+        <p>Pick a folder and ShopDeck shows its folder tree as the sidebar. Click into a folder to see its subfolders as cards and the modules inside it, and walk back out with the breadcrumb.</p>
+        <ul>
+          <li><strong>New folder</strong> makes a real folder on disk.</li>
+          <li>Rearrange in Windows Explorer and ShopDeck follows.</li>
+          <li><strong>All modules</strong> shows everything as one flat, searchable grid.</li>
+        </ul>
+      </div>
+      <img class="shot" src="img/folders.png" alt="Browsing a folder: subfolders as folder cards and the modules directly inside it, with a breadcrumb">
+    </div>
+
+    <div class="feature flip">
+      <div class="text">
+        <h3>Every version, kept</h3>
+        <p>Rebuild a module with a higher version number and ShopDeck keeps the old one. Each card shows a version row, so you can open any past version. In the module window, <strong>Compare</strong> puts two versions side by side.</p>
+        <p>History is kept even when someone drops a newer file on the shared drive without using the app.</p>
+      </div>
+      <img class="shot" src="img/sort.png" alt="The library grid of modules, each card with a version badge, sorted by the toolbar's sort control">
+    </div>
+
+    <div class="feature">
+      <div class="text">
+        <h3>Plug in your own generators</h3>
+        <p>A generator is a one-file HTML tool that turns source files, such as a spreadsheet, into modules. Drop one on the Generator tab and it appears as a card. Open it, drag files in, and it saves the finished modules straight into your library, several at a time.</p>
+        <p>Generators live in a folder you own, so private or work tools never ship with the app.</p>
+      </div>
+      <img class="shot" src="img/generator.png" alt="The Generator tab: an install drop zone and a card for each installed generator tool">
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><h3>Opens exactly as built</h3><p>Each module opens in its own window with all its zooming, filtering and hover intact. Cards show a real rendered preview.</p></div>
+      <div class="card"><h3>Search inside files</h3><p>Search by title, part or tag. Turn on <strong>Search inside modules</strong> to find a serial number or value anywhere in any file.</p></div>
+      <div class="card"><h3>Rename and retag</h3><p>Change a module's title or tags in the app. The change is saved by ShopDeck; the file itself is never touched.</p></div>
+      <div class="card"><h3>Several libraries</h3><p>Keep local folders and network shares side by side, give each a name, and switch from the top bar.</p></div>
+      <div class="card"><h3>Import any way you like</h3><p>Pick files, attach a whole folder with its subfolders, or drag and drop onto the window. A same-named source file (.xlsx, .csv) comes along.</p></div>
+      <div class="card"><h3>Three themes</h3><p>Light, grey or black, all with the AxialForge blue accent. Applies instantly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="in">
+    <span class="tag">How it works</span>
+    <h2>What happens behind the scenes</h2>
+    <p class="lede">ShopDeck is plain files and one hidden folder. Here is all of it, in plain words.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Modules are just HTML files</h3>
+        <p>A module is one self-contained <code>.html</code> file. If it carries a small <code>module-manifest</code> block, ShopDeck reads its title, version and tags from that. If it doesn't, ShopDeck works them out from the file and marks the card "no manifest".</p>
+      </div>
+      <div class="card">
+        <h3>Your files are never changed</h3>
+        <p>ShopDeck shows each module byte for byte. Titles, tags and version history are kept separately, so your documents are never rewritten.</p>
+      </div>
+      <div class="card">
+        <h3>One hidden folder</h3>
+        <p>Everything ShopDeck adds sits in <code>.shopdeck</code> inside your library: <code>index.json</code> (versions and your title/tag edits) and archived copies of past versions. Delete it and your modules are untouched.</p>
+      </div>
+      <div class="card">
+        <h3>No database</h3>
+        <p>No database, no background service, nothing to install alongside it. Back up the library folder and you've backed up everything.</p>
+      </div>
+      <div class="card">
+        <h3>Your settings</h3>
+        <p>App settings are one file, <code>%APPDATA%\shopdeck\settings.json</code>. The library starts in <code>Documents\ShopDeck Library</code> and can be moved any time in Settings.</p>
+      </div>
+      <div class="card">
+        <h3>Nothing phones home</h3>
+        <p>ShopDeck has no account, analytics or ads. It only connects to GitHub when you click <strong>Check for updates</strong>. This website loads no outside fonts or trackers either.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px">Make your own modules</h3>
+    <p>Add this block to the <code>&lt;head&gt;</code> of any HTML file and ShopDeck will catalog it. The same <code>id</code> with a higher <code>version</code> is a new version of the same module.</p>
+<pre><code>&lt;script type="application/json" id="module-manifest"&gt;
+{
+  "schema": 1,
+  "id": "tool-swap-timeline_40-1471-01",
+  "type": "tool-swap-timeline",
+  "title": "Tool Swap Timeline — 40-1471-01",
+  "version": 1,
+  "created": "2026-07-29",
+  "updated": "2026-07-29",
+  "category": "Tooling",
+  "tags": ["blocker", "finish"],
+  "fields": { "part": "40-1471-01", "events": 68 }
+}
+&lt;/script&gt;</code></pre>
+    <p class="small mute">Full field reference: <a href="https://github.com/AxialForge/shopdeck/blob/main/docs/MODULE-SPEC.md">module spec</a>. Building a generator: <a href="https://github.com/AxialForge/shopdeck/blob/main/docs/GENERATOR-SPEC.md">generator spec</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="teams">
+  <div class="in">
+    <span class="tag">For teams</span>
+    <h2>One library for the whole team</h2>
+    <p class="lede">Point every copy of ShopDeck at the same network share and everyone works from one library, with history and edits shared too.</p>
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Setting</th><th>What it does</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Library folder</td><td>Where the library lives: a local folder or a network share</td><td>Everyone should point at the same share</td></tr>
+        <tr><td>Read-only mode</td><td>Hides Import, New folder and Edit. Browsing and opening still work</td><td>Viewers, such as a shop floor, who shouldn't change anything</td></tr>
+        <tr><td>Shared library</td><td>Locks the index while saving and merges on scan, so two people editing at once can't overwrite each other</td><td>Several people rename or retag in the same library</td></tr>
+        <tr><td>Auto-refresh</td><td>Always on. New or changed files on the share appear without a restart</td><td>Always. On shares that don't report changes, switch folders to rescan</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small mute">Anyone can drop a module and its source file into a folder on the share; it appears for everyone on their next scan.</p>
+  </div>
+</section>
+
+<section class="band alt" id="screens">
+  <div class="in">
+    <span class="tag">Screens</span>
+    <h2>A look around</h2>
+    <div class="gallery">
+      <figure><a href="img/home.png"><img src="img/home.png" alt="The Home tab with module and folder counts and quick links" loading="lazy"></a><figcaption>Home: counts, quick actions and recently updated modules.</figcaption></figure>
+      <figure><a href="img/tagging.png"><img src="img/tagging.png" alt="The Edit module dialog with title and tags fields" loading="lazy"></a><figcaption>Rename and retag without touching the file.</figcaption></figure>
+      <figure><a href="img/settings.png"><img src="img/settings.png" alt="The Settings tab with mode, search, shared library, folders and theme" loading="lazy"></a><figcaption>Settings: mode, search, shared library, folders, theme.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="in">
+    <span class="tag">Install</span>
+    <h2>Install ShopDeck</h2>
+    <div class="note" role="note">
+      <strong>Not code-signed yet.</strong>
+      <p>ShopDeck isn't signed with a code-signing certificate, so Windows SmartScreen may warn you the first time you run the installer. Click <strong>More info</strong>, then <strong>Run anyway</strong>. The <a href="https://github.com/AxialForge/shopdeck">source code</a> is public, and every release is built by GitHub Actions straight from it. Signing is on the roadmap.</p>
+    </div>
+    <div class="grid g2">
+      <div>
+        <h3>1. Download</h3>
+        <p>From the <a href="https://github.com/AxialForge/shopdeck/releases/latest">latest release</a>, pick one:</p>
+        <ol class="steps">
+          <li><strong>shopdeck-1.5.1-setup.exe</strong>: the installer. Recommended, and the only version that can update itself.</li>
+          <li><strong>shopdeck-1.5.1-portable.exe</strong>: one file, nothing installed. Good for a USB stick. No updater.</li>
+        </ol>
+        <h3>2. Open it</h3>
+        <ol class="steps">
+          <li>Run the installer. It installs for your user only and adds Start menu and desktop shortcuts.</li>
+          <li>ShopDeck opens with an empty library in <code>Documents\ShopDeck Library</code>.</li>
+          <li>Click <strong>Import</strong>, or drop <code>.html</code> files onto the window.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Updating</h3>
+        <p>ShopDeck never checks on its own. Go to <strong>Settings → Updates → Check for updates</strong>, then <strong>Download</strong> and <strong>Restart &amp; install</strong>. Your library and settings are kept.</p>
+        <h3>Build it yourself</h3>
+        <p>Needs Node.js 22 or later and Git.</p>
+<pre><code>git clone https://github.com/AxialForge/shopdeck.git
+cd shopdeck
+npm install
+npm run dev</code></pre>
+        <p class="small mute">Full steps, including the installer build: <a href="https://github.com/AxialForge/shopdeck/blob/main/docs/BUILDING.md">Building and releasing</a>.</p>
+        <h3>Uninstall</h3>
+        <ol class="steps">
+          <li>Windows Settings → Apps → ShopDeck → Uninstall.</li>
+          <li>Your library folder is left alone. Delete it yourself if you want it gone.</li>
+          <li>To remove settings too, delete <code>%APPDATA%\shopdeck</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="in">
+    <span class="tag">Questions</span>
+    <h2>Questions and known limits</h2>
+    <details><summary>Is ShopDeck free?</summary><p>Yes. It's free and open source under the Apache 2.0 licence. There's no paid version, account or advert.</p></details>
+    <details><summary>What counts as a module?</summary><p>Any self-contained HTML file: one file with its styles, scripts and data inside it. A manifest block makes cataloging exact, but files without one still show up.</p></details>
+    <details><summary>Will ShopDeck change my files?</summary><p>No. Titles, tags and history are stored in the hidden <code>.shopdeck</code> folder. Module files are opened and displayed, never rewritten.</p></details>
+    <details><summary>Does it work with OneDrive or a network drive?</summary><p>Yes, both. If the library folder is offline, ShopDeck shows a message with a <strong>Retry</strong> button instead of freezing.</p></details>
+    <details><summary>Does it run on Mac or Linux?</summary><p>Not at the moment. Releases are built for Windows 10 and 11 only.</p></details>
+    <details><summary>Known limits</summary>
+      <ul>
+        <li>Moving modules between folders happens in Windows Explorer or on the share, not yet in the app.</li>
+        <li>Some network shares don't report file changes; switch folders to force a rescan.</li>
+        <li>On a shared library, if two people edit the same module's title or tags at the exact same moment, the last save wins.</li>
+      </ul></details>
+    <details><summary>Where do I report a problem or suggest something?</summary><p>Open an issue on <a href="https://github.com/AxialForge/shopdeck/issues">GitHub</a>. Include your Windows version and what you expected to happen.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>ShopDeck · Apache 2.0 licence · © 2026 AxialForge</span>
+    <a href="releases.html">Releases</a>
+    <a href="https://github.com/AxialForge/shopdeck">Source code</a>
+    <a href="https://github.com/AxialForge/shopdeck/blob/main/docs/USER-GUIDE.md">User guide</a>
+    <a href="https://github.com/AxialForge/shopdeck/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>

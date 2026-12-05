@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopDeck releases and versions</title>
+<meta name="description" content="Every version of ShopDeck, what changed, and which file to download.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=1.5.1">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">ShopDeck</a>
+    <nav aria-label="Site">
+      <a href="./#features">Features</a>
+      <a href="./#how" class="opt">How it works</a>
+      <a href="./#teams" class="opt">For teams</a>
+      <a href="./#install">Install</a>
+      <a href="releases.html" aria-current="page">Releases</a>
+      <a href="https://github.com/AxialForge/shopdeck">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band">
+  <div class="in">
+    <span class="tag">Releases</span>
+    <h1>Versions of ShopDeck</h1>
+    <p class="lede">Every version, what changed in it, and which file to download.</p>
+
+    <div class="cta">
+      <a class="btn pri" href="https://github.com/AxialForge/shopdeck/releases/latest">Download the latest (1.5.1)</a>
+      <a class="btn line" href="https://github.com/AxialForge/shopdeck/releases">All files on GitHub</a>
+    </div>
+
+    <article class="rel" id="v1.5.1">
+      <header>
+        <h2>ShopDeck 1.5.1</h2>
+        <span class="pill">Latest</span>
+        <span class="mute small">August 2026 · Windows 10 or 11</span>
+      </header>
+      <ul>
+        <li>New application icon.</li>
+      </ul>
+      <h3>Files</h3>
+      <table class="tbl">
+        <thead><tr><th>File</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/AxialForge/shopdeck/releases/download/v1.5.1/shopdeck-1.5.1-setup.exe">shopdeck-1.5.1-setup.exe</a></td><td>The installer. Recommended; supports in-app updates.</td></tr>
+          <tr><td><a href="https://github.com/AxialForge/shopdeck/releases/download/v1.5.1/shopdeck-1.5.1-portable.exe">shopdeck-1.5.1-portable.exe</a></td><td>Portable, one file, nothing installed. No updater.</td></tr>
+          <tr><td>latest.yml, .blockmap</td><td>Used by the in-app updater. You don't need to download these.</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="rel" id="v1.5.0">
+      <header>
+        <h2>ShopDeck 1.5.0</h2>
+        <span class="pill old">Previous</span>
+        <span class="mute small">August 2026</span>
+      </header>
+      <h3>New</h3>
+      <ul>
+        <li><strong>Folder drill-down.</strong> Browsing a folder shows its subfolders as cards and only the modules directly in it. <strong>All modules</strong> keeps the flat, search-everything view.</li>
+        <li><strong>Richer Home page</strong> with counts, quick actions, folder shortcuts and recently updated modules.</li>
+        <li><strong>Search inside modules</strong> (off by default): find any text inside any file.</li>
+        <li><strong>Shared library</strong> (off by default): safe edits when several people use one library on a network share.</li>
+        <li><strong>Generator plug-ins.</strong> The Generator tab lists your own generator tools, runs them in a sandboxed window, and saves what they make into your library. Includes a blank template and a spec.</li>
+        <li>Delete modules and folders, and back up the whole library in one click.</li>
+        <li>Attach a whole folder, or drag and drop files and folders onto the library.</li>
+        <li>Module window toolbar: version picker, Source, Compare (side-by-side versions) and Close.</li>
+      </ul>
+      <h3>Changed and fixed</h3>
+      <ul>
+        <li>The built-in timeline generator was removed from the app; it now runs as a local plug-in.</li>
+        <li>Index saves are atomic, so nobody ever sees a half-written index.</li>
+        <li>Dropping a file on a window no longer navigates it away.</li>
+        <li>A leftover older file with the same id can no longer be listed twice.</li>
+      </ul>
+    </article>
+
+    <article class="rel" id="v1.1.0">
+      <header>
+        <h2>ShopDeck 1.1.0</h2>
+        <span class="pill old">Previous</span>
+        <span class="mute small">August 2026</span>
+      </header>
+      <h3>Fixed</h3>
+      <ul>
+        <li>No more crash on launch when the library lives in a OneDrive or network folder.</li>
+        <li>Libraries in OneDrive no longer show up empty.</li>
+        <li>A missing or offline library shows a message with <strong>Retry</strong> instead of freezing.</li>
+      </ul>
+      <h3>New</h3>
+      <ul>
+        <li><strong>Multiple libraries</strong>, named and switched from the top bar.</li>
+        <li>Files without a manifest now appear, with details read from the file and a "no manifest" mark.</li>
+      </ul>
+    </article>
+
+    <article class="rel" id="older">
+      <header>
+        <h2>Earlier versions</h2>
+        <span class="mute small">July 2026</span>
+      </header>
+      <ul>
+        <li><strong>1.0.0</strong>: first 1.0 release. <a href="https://github.com/AxialForge/shopdeck/releases/tag/v1.0.0">Files</a></li>
+        <li><strong>0.2.0</strong>: read-only mode, per-card version history, rendered previews, auto-refresh. <a href="https://github.com/AxialForge/shopdeck/releases/tag/v0.2.0">Files</a></li>
+        <li><strong>0.1.0</strong>: first public release. Folder-based library, title and tag editing, three themes, manual updater, installer and portable builds. <a href="https://github.com/AxialForge/shopdeck/releases/tag/v0.1.0">Files</a></li>
+      </ul>
+    </article>
+
+    <section>
+      <h2 style="margin-top:1.4em">How versions are numbered</h2>
+      <p>A change in the first number (2.0) means a big change in how ShopDeck works. A change in the second (1.6) means new features. A third number (1.5.1) means small fixes only.</p>
+
+      <h2 style="margin-top:1.4em">Updating</h2>
+      <p>In the installed app, go to <strong>Settings → Updates → Check for updates</strong>. For the portable version, download the new file and replace the old one. Your library and settings are kept either way.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>ShopDeck · Apache 2.0 licence · © 2026 AxialForge</span>
+    <a href="./">Home</a>
+    <a href="https://github.com/AxialForge/shopdeck">Source code</a>
+    <a href="https://github.com/AxialForge/shopdeck/blob/main/CHANGELOG.md">Full changelog</a>
+    <a href="https://github.com/AxialForge/shopdeck/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
