@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopDeck: a desktop home for the HTML apps you build with AI</title>
+<meta name="description" content="ShopDeck stores, organizes, version-tracks and opens self-contained interactive HTML files at full fidelity, on your own PC or a shared team library. Free for Windows 10/11.">
+<meta property="og:title" content="ShopDeck">
+<meta property="og:description" content="A desktop home for the interactive HTML files you build with AI agents.">
+<meta property="og:image" content="https://axialforge.github.io/shopdeck/img/library.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">ShopDeck</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="#docs">Docs</a>
+      <a class="keep" href="https://github.com/AxialForge/shopdeck">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="icon" src="assets/icon.png" alt="ShopDeck icon">
+    <h1>A desktop home for the HTML apps<br>you build with AI</h1>
+    <p class="tagline">Dashboards, trackers, reports, timelines, calculators, guides. ShopDeck stores your self-contained HTML files, organizes them in folders, keeps every version, and opens each one exactly as it was built, for yourself or for a whole team on a shared drive.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://github.com/AxialForge/shopdeck/releases/latest">Download for Windows</a>
+      <a class="btn" href="https://github.com/AxialForge/shopdeck">View on GitHub</a>
+    </div>
+    <p class="meta">Windows 10/11 · Installer or portable · Apache-2.0 · No account, no cloud</p>
+    <img class="shot" src="img/library.png" alt="The ShopDeck library: a folder tree and tag filters on the left, a card grid of modules with rendered thumbnails and version badges.">
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why ShopDeck</p>
+    <h2>Stop losing the tools you built</h2>
+    <p class="lead">Single-file HTML apps made with AI agents end up scattered across chats, downloads, email and network folders, with no history when they're rebuilt and no easy way to find the right one again. ShopDeck gives them one searchable, version-tracked home.</p>
+    <div class="grid">
+      <div class="card"><h3>The filesystem is the source of truth</h3><p>Your folders are the organization and modules are just files in them. Nothing is locked in a database, and it works the same on a local disk or a network share.</p></div>
+      <div class="card"><h3>Your files are never modified</h3><p>Modules are displayed byte-for-byte. Versions and title/tag edits live in a hidden sidecar folder, never in your documents.</p></div>
+      <div class="card"><h3>No database, nothing to compile</h3><p>Plain files and a JSON index. Trivial to back up and portable across machines.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2>Everything a module library needs</h2>
+    <p class="lead">ShopDeck is content-agnostic: any self-contained HTML file with a small manifest is a module it can hold, whatever it does and whatever built it.</p>
+    <div class="grid">
+      <div class="card"><h3>Nested folders</h3><p>The library root's own folder tree is the navigation, mirrored live and editable in-app, with a drill-down browser and breadcrumbs.</p></div>
+      <div class="card"><h3>Full-fidelity viewing</h3><p>Open a module in its own window with all its interactivity intact. Cards show a real rendered thumbnail.</p></div>
+      <div class="card"><h3>Version history</h3><p>Rebuild a module and every past version is kept, even when a newer file is dropped on the share outside the app. Compare versions side by side.</p></div>
+      <div class="card"><h3>Search and filter</h3><p>By part, title or tag, sorted by updated, name or size. Optionally search inside module contents to find a serial or value anywhere.</p></div>
+      <div class="card"><h3>Shared team libraries</h3><p>Point the root at a network share. Auto-refresh picks up new modules, and safe concurrent writes merge edits from several people.</p></div>
+      <div class="card"><h3>Read-only mode</h3><p>Hide import, edit and new-folder so viewers can't accidentally change a shared library.</p></div>
+      <div class="card"><h3>Generator plug-ins</h3><p>Add your own HTML tools that turn source files into modules, with drag-drop and bulk convert. They live in a folder you own and never ship with the app.</p></div>
+      <div class="card"><h3>Editable metadata</h3><p>Rename or retag any module in-app. Edits are saved as overrides and the source file stays untouched.</p></div>
+      <div class="card"><h3>Three themes, manual updates</h3><p>Light, grey and black themes. A one-click update check against GitHub Releases, and nothing phones home on its own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Folders, files and one hidden sidecar</h2>
+    <div class="split">
+      <div>
+        <ol class="steps">
+          <li><strong>Folders are the organization.</strong> ShopDeck scans the library root and mirrors its folder tree as the sidebar. Folders you create in-app are real folders on disk.</li>
+          <li><strong>Modules are files.</strong> Each module is one self-contained <code>.html</code> file carrying a <code>module-manifest</code> JSON block. An optional same-named source file (such as the <code>.xlsx</code> it was built from) rides along.</li>
+          <li><strong><code>.shopdeck/</code> holds everything ShopDeck adds.</strong> A hidden folder inside the root keeps the version index, archived snapshots and your title/tag edits.</li>
+        </ol>
+      </div>
+<pre><code>Library root/            (local folder or network share)
+├─ Tooling/
+│  └─ Timelines/
+│     ├─ part-A.html + part-A.xlsx
+│     └─ part-B.html + part-B.xlsx
+└─ .shopdeck/            (hidden)
+   ├─ index.json         versions + title/tag overrides
+   └─ versions/{id}/vN/  archived snapshots</code></pre>
+    </div>
+
+    <h3 style="margin-top:48px">The module contract</h3>
+    <p class="lead" style="margin-bottom:16px">Any HTML file that embeds this block in its <code>&lt;head&gt;</code> is a valid module. Same <code>id</code> with a higher <code>version</code> is a new version of the same module.</p>
+<pre><code>&lt;script type="application/json" id="module-manifest"&gt;
+{
+  "schema": 1,
+  "id": "tool-swap-timeline_40-1471-01",
+  "type": "tool-swap-timeline",
+  "title": "Tool Swap Timeline — 40-1471-01",
+  "version": 1,
+  "created": "2026-07-29",
+  "updated": "2026-07-29",
+  "category": "Tooling",
+  "tags": ["blocker", "finish"],
+  "fields": { "part": "40-1471-01", "events": 68 }
+}
+&lt;/script&gt;</code></pre>
+    <p style="color:var(--text-2)">Full field reference: <a href="https://github.com/AxialForge/shopdeck/blob/main/docs/MODULE-SPEC.md">Module spec</a>.</p>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <p class="eyebrow">Screenshots</p>
+    <h2>A look around</h2>
+    <div class="gallery">
+      <figure><a href="img/home.png"><img src="img/home.png" alt="The Home tab with module and folder counts and quick links." loading="lazy"></a><figcaption>Home: stats, quick actions and recently updated modules.</figcaption></figure>
+      <figure><a href="img/folders.png"><img src="img/folders.png" alt="Browsing a folder with subfolder cards and a breadcrumb." loading="lazy"></a><figcaption>Folder drill-down with folder cards and breadcrumbs.</figcaption></figure>
+      <figure><a href="img/sort.png"><img src="img/sort.png" alt="The library grid re-ordered by the sort control." loading="lazy"></a><figcaption>Search, sort and tag filters.</figcaption></figure>
+      <figure><a href="img/tagging.png"><img src="img/tagging.png" alt="The Edit module dialog with title and tags fields." loading="lazy"></a><figcaption>Rename and retag without touching the file.</figcaption></figure>
+      <figure><a href="img/generator.png"><img src="img/generator.png" alt="The Generator tab with an install drop zone and per-tool cards." loading="lazy"></a><figcaption>Generator plug-ins that turn source files into modules.</figcaption></figure>
+      <figure><a href="img/settings.png"><img src="img/settings.png" alt="The Settings tab with mode, search, shared library, folders and theme." loading="lazy"></a><figcaption>Settings: read-only mode, shared library, content search, theme.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="eyebrow">Install</p>
+    <h2>Up and running in a minute</h2>
+    <div class="split" style="align-items:start">
+      <div>
+        <ol class="steps">
+          <li>Download from the <a href="https://github.com/AxialForge/shopdeck/releases/latest">latest release</a>: <code>shopdeck-&lt;version&gt;-setup.exe</code> (recommended, supports in-app updates) or <code>shopdeck-&lt;version&gt;-portable.exe</code> (single file, no updater).</li>
+          <li>Launch ShopDeck. It creates its library at <code>Documents\ShopDeck Library</code>.</li>
+          <li>Import modules, or drop <code>.html</code> files into folders under the library root. To share with a team, use <strong>Settings → Library folder</strong> and pick a network share.</li>
+        </ol>
+        <p style="color:var(--text-2);margin-top:24px">Requires Windows 10 or 11. The installer is not code-signed yet, so Windows SmartScreen may ask you to confirm on first install.</p>
+      </div>
+      <div>
+        <h3>Build from source</h3>
+        <p style="color:var(--text-2);margin:0 0 12px">Needs Node.js 22+ and Git.</p>
+<pre><code>git clone https://github.com/AxialForge/shopdeck.git
+cd shopdeck
+npm install
+node node_modules/electron/install.js  # if Electron didn't download
+npm run seed   # optional: sample modules
+npm run dev    # launch with hot reload</code></pre>
+        <p style="color:var(--text-2)">Installer build: <code>npm run build:win</code>. See <a href="https://github.com/AxialForge/shopdeck/blob/main/docs/BUILDING.md">Building</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <p class="eyebrow">Documentation</p>
+    <h2>Go deeper</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/AxialForge/shopdeck/blob/main/docs/USER-GUIDE.md"><h3>User guide</h3><p>A walkthrough of every feature.</p></a>
+      <a class="card" href="https://github.com/AxialForge/shopdeck/blob/main/docs/MODULE-SPEC.md"><h3>Module spec</h3><p>The manifest contract (schema v1) and how to author a new module type.</p></a>
+      <a class="card" href="https://github.com/AxialForge/shopdeck/blob/main/docs/GENERATOR-SPEC.md"><h3>Generator spec</h3><p>Build a plug-in tool that turns source files into modules.</p></a>
+      <a class="card" href="https://github.com/AxialForge/shopdeck/blob/main/docs/ARCHITECTURE.md"><h3>Architecture</h3><p>Processes, storage model and theming.</p></a>
+      <a class="card" href="https://github.com/AxialForge/shopdeck/blob/main/docs/BUILDING.md"><h3>Building &amp; releasing</h3><p>Dev setup, installer builds and the release flow.</p></a>
+      <a class="card" href="https://github.com/AxialForge/shopdeck/blob/main/CHANGELOG.md"><h3>Changelog</h3><p>Version history.</p></a>
+    </div>
+    <p style="margin-top:28px">
+      <span class="pill">Electron</span><span class="pill">React</span><span class="pill">electron-vite</span><span class="pill">Astryx UI</span><span class="pill">Pure JS, no native modules</span>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AxialForge · <a href="https://github.com/AxialForge/shopdeck/blob/main/LICENSE">Apache License 2.0</a></span>
+    <span><a href="https://github.com/AxialForge/shopdeck">Source</a> · <a href="https://github.com/AxialForge/shopdeck/releases">Releases</a> · <a href="https://github.com/AxialForge/shopdeck/issues">Issues</a> · <a href="https://github.com/AxialForge">More from AxialForge</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
